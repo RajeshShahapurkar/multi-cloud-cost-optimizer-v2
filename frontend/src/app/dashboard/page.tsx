@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Activity,
-  AlertTriangle,
   Cloud,
   LoaderCircle,
   LogOut,
@@ -26,7 +25,6 @@ type DashboardData = {
   summary: {
     total_cost_by_currency: Record<string, number>;
   };
-  recommendations: { status: string }[];
 };
 
 export default function DashboardPage() {
@@ -76,6 +74,10 @@ export default function DashboardPage() {
       } finally {
         if (alive) setLoading(false);
       }
+    }).catch(() => {
+      if (!alive) return;
+      setLoading(false);
+      router.replace("/login");
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
@@ -112,13 +114,10 @@ export default function DashboardPage() {
   const currencies = Object.entries(
     data?.summary?.total_cost_by_currency ?? {}
   );
-  const pendingRecommendations = (data?.recommendations ?? []).filter(
-    (item) => item.status === "new"
-  ).length;
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#080d18] text-slate-300">
+      <main className="flex min-h-screen items-center justify-center bg-black text-zinc-300">
         <LoaderCircle className="mr-3 h-5 w-5 animate-spin" />
         Loading your workspace…
       </main>
@@ -126,23 +125,23 @@ export default function DashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#080d18] text-slate-100">
+    <main className="min-h-screen bg-black text-zinc-100">
       <div className="mx-auto max-w-7xl px-5 py-5">
         <div className="mb-5 flex items-center justify-end gap-3">
-          <span className="hidden text-sm text-slate-400 sm:inline">
+          <span className="hidden text-sm text-zinc-400 sm:inline">
             {data?.user?.email}
           </span>
           <button
             onClick={refresh}
             title="Refresh dashboard"
             aria-label="Refresh dashboard"
-            className="rounded-lg border border-slate-700 p-2 text-slate-300 transition hover:bg-slate-800"
+            className="rounded-lg border border-zinc-800 p-2 text-zinc-300 transition hover:bg-zinc-900 hover:text-white"
           >
             <RefreshCw className="h-4 w-4" />
           </button>
           <button
             onClick={signOut}
-            className="flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 transition hover:bg-slate-800"
+            className="flex items-center gap-2 rounded-lg border border-zinc-800 px-3 py-2 text-sm text-zinc-300 transition hover:bg-zinc-900 hover:text-white"
           >
             <LogOut className="h-4 w-4" />
             <span className="hidden sm:inline">Sign out</span>
@@ -151,29 +150,29 @@ export default function DashboardPage() {
 
         <section className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-sm font-semibold tracking-[.16em] text-cyan-300">
+            <p className="text-sm font-semibold tracking-[.16em] text-zinc-400">
               CLOUD SPEND OVERVIEW
             </p>
             <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
               Your optimization workspace
             </h1>
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-zinc-400">
               Import billing exports and resource metrics to create a unified view of your cloud costs.
             </p>
           </div>
-          <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-2 text-sm text-emerald-200">
-            <ShieldCheck className="mr-2 inline h-4 w-4" />
+          <div className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-200">
+            <ShieldCheck className="mr-2 inline h-4 w-4 text-zinc-300" />
             Private workspace · RLS enabled
           </div>
         </section>
 
         {error && (
-          <div className="mt-6 rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-200">
+          <div className="mt-6 rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-sm text-zinc-200">
             {error}
           </div>
         )}
 
-        <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <Stat
             icon={<Wallet />}
             label="Imported billing rows"
@@ -188,11 +187,6 @@ export default function DashboardPage() {
             icon={<Cloud />}
             label="Cloud providers"
             value={(data?.providers ?? []).length}
-          />
-          <Stat
-            icon={<AlertTriangle />}
-            label="Open recommendations"
-            value={pendingRecommendations}
           />
         </section>
 
@@ -274,10 +268,10 @@ function Stat({
   value: number;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+    <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
       <div className="flex items-center justify-between">
-        <span className="text-sm text-slate-400">{label}</span>
-        <span className="rounded-lg bg-cyan-300/10 p-2 text-cyan-300">
+        <span className="text-sm text-zinc-400">{label}</span>
+        <span className="rounded-lg bg-white/10 p-2 text-white">
           {icon}
         </span>
       </div>

@@ -77,3 +77,35 @@ def test_metrics_preview_counts_exact_duplicate_rows():
     assert response.json()["total_rows"] == 2
     assert response.json()["valid_rows"] == 1
     assert response.json()["duplicate_rows"] == 1
+
+def test_clear_imports_requires_auth():
+    response = client.delete("/api/imports")
+    assert response.status_code == 401
+
+def test_clear_imports_cors_preflight_allows_delete():
+    response = client.options(
+        "/api/imports",
+        headers={
+            "Origin": "http://localhost:3000",
+            "Access-Control-Request-Method": "DELETE",
+            "Access-Control-Request-Headers": "authorization",
+        },
+    )
+    assert response.status_code == 200
+    assert "DELETE" in response.headers.get("access-control-allow-methods", "")
+
+def test_clear_user_imported_data_deletes_workspace_tables():
+    import asyncio
+    from app.services.import_service import IMPORTED_WORKSPACE_TABLES, clear_user_imported_data
+
+    calls = []
+    class FakeDb:
+        async def request(self, method, path, *, params=None, json=None, prefer=None):
+            calls.append((method, path, params, prefer))
+            return None
+
+    result = asyncio.run(clear_user_imported_data(FakeDb(), "user-123"))
+    assert result["cleared_tables"] == list(IMPORTED_WORKSPACE_TABLES)
+    assert [path for _, path, _, _ in calls] == [f"/rest/v1/{t}" for t in IMPORTED_WORKSPACE_TABLES]
+    assert all(method == "DELETE" and params == {"user_id": "eq.user-123"} and prefer == "return=minimal"
+               for method, _, params, prefer in calls)

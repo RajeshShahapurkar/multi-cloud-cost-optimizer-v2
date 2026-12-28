@@ -56,17 +56,6 @@ async def summary_report(authorization:str|None=Header(default=None)):
         story.append(table)
     else:
         story.append(Paragraph("No service-level billing data available.",styles["Normal"]))
-    story += [Spacer(1,5*mm),Paragraph("Optimization recommendations",styles["Heading2"])]
-    recs=data.get("recommendations",[])[:20]
-    if recs:
-        for rec in recs:
-            story.append(Paragraph(
-                f'<b>{escape(str(rec.get("title","Recommendation")))}</b> — {escape(str(rec.get("provider","")).upper())} / {escape(str(rec.get("resource_id") or "resource"))}',
-                styles["Normal"]))
-            story.append(Paragraph(escape(str(rec.get("explanation",""))),styles["BodyText"]))
-            story.append(Spacer(1,2*mm))
-    else:
-        story.append(Paragraph("No recommendations have been generated from uploaded metrics.",styles["Normal"]))
     story += [Spacer(1,5*mm),Paragraph("Cost anomalies",styles["Heading2"])]
     anomalies=data.get("cost_anomalies",[])
     if anomalies:

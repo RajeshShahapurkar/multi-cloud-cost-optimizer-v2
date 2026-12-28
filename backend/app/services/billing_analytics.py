@@ -1,4 +1,29 @@
 from collections import defaultdict
+from statistics import mean
+
+
+def detect_cost_anomalies(period_costs, threshold_pct=30.0, minimum_baseline=3):
+    groups = defaultdict(list)
+    for row in period_costs:
+        groups[(row["provider"], row["currency"])].append(row)
+    findings = []
+    for (provider, currency), rows in groups.items():
+        rows.sort(key=lambda x: x["period"])
+        if len(rows) < minimum_baseline + 1:
+            continue
+        baseline = [float(x["cost"]) for x in rows[:-1]]
+        current = float(rows[-1]["cost"])
+        avg = mean(baseline)
+        if avg > 0:
+            increase = (current - avg) / avg * 100
+            if increase >= threshold_pct:
+                findings.append({
+                    "provider": provider, "currency": currency, "period": rows[-1]["period"],
+                    "current_cost": current, "baseline_average": round(avg, 2),
+                    "increase_pct": round(increase, 2), "category": "cost_spike", "severity": "high",
+                })
+    return findings
+
 
 def build_cost_summary(records):
     """Aggregate normalized billing rows without combining currencies."""

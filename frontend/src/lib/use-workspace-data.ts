@@ -6,21 +6,6 @@ import { createClient } from "@/lib/supabase/client";
 
 export const API = process.env.NEXT_PUBLIC_API_URL ?? "https://multi-cloud-cost-optimizer-v2-api.onrender.com";
 
-export type Recommendation = {
-  id: string;
-  provider: string;
-  resource_id: string | null;
-  category: string;
-  severity: string;
-  title: string;
-  explanation: string;
-  evidence: Record<string, unknown>;
-  status: string;
-  estimated_monthly_savings: number | null;
-  currency: string | null;
-  created_at: string;
-};
-
 export type ImportRow = {
   id: string;
   data_type: string;
@@ -45,7 +30,6 @@ export type DashboardData = {
     monthly_trend: { month: string; currency: string; cost: number }[];
     top_resources: { resource_id: string; service_name: string; currency: string; cost: number }[];
   };
-  recommendations: Recommendation[];
   cost_anomalies: {
     provider: string; currency: string; period: string; current_cost: number;
     baseline_average: number; increase_pct: number; category: string; severity: string;
@@ -94,6 +78,10 @@ export function useWorkspaceData() {
       } finally {
         if (alive) setLoading(false);
       }
+    }).catch(() => {
+      if (!alive) return;
+      setLoading(false);
+      router.replace("/login");
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {

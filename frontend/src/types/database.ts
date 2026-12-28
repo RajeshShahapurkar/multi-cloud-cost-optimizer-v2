@@ -381,6 +381,228 @@ export type Database = {
           },
         ]
       }
+      github_repositories: {
+        Row: {
+          created_at: string
+          default_branch: string
+          description: string | null
+          id: string
+          is_private: boolean
+          primary_language: string | null
+          repo_name: string
+          repo_owner: string
+          repo_url: string
+          stars: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          default_branch?: string
+          description?: string | null
+          id?: string
+          is_private?: boolean
+          primary_language?: string | null
+          repo_name: string
+          repo_owner: string
+          repo_url: string
+          stars?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          default_branch?: string
+          description?: string | null
+          id?: string
+          is_private?: boolean
+          primary_language?: string | null
+          repo_name?: string
+          repo_owner?: string
+          repo_url?: string
+          stars?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      repository_analysis: {
+        Row: {
+          architecture_type: string
+          created_at: string
+          detected_technologies: Json
+          error_message: string | null
+          id: string
+          inspected_files: Json
+          repository_id: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          architecture_type: string
+          created_at?: string
+          detected_technologies?: Json
+          error_message?: string | null
+          id?: string
+          inspected_files?: Json
+          repository_id: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          architecture_type?: string
+          created_at?: string
+          detected_technologies?: Json
+          error_message?: string | null
+          id?: string
+          inspected_files?: Json
+          repository_id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      deployment_recommendations: {
+        Row: {
+          alternatives: Json
+          analysis_id: string
+          assumptions: Json
+          created_at: string
+          currency: string
+          deployment_complexity: string
+          estimated_monthly_cost_max: number | null
+          estimated_monthly_cost_min: number | null
+          id: string
+          reasons: Json
+          recommended_provider: string
+          recommended_services: Json
+          scalability: string
+          user_id: string
+        }
+        Insert: {
+          alternatives?: Json
+          analysis_id: string
+          assumptions?: Json
+          created_at?: string
+          currency?: string
+          deployment_complexity: string
+          estimated_monthly_cost_max?: number | null
+          estimated_monthly_cost_min?: number | null
+          id?: string
+          reasons?: Json
+          recommended_provider: string
+          recommended_services?: Json
+          scalability: string
+          user_id: string
+        }
+        Update: {
+          alternatives?: Json
+          analysis_id?: string
+          assumptions?: Json
+          created_at?: string
+          currency?: string
+          deployment_complexity?: string
+          estimated_monthly_cost_max?: number | null
+          estimated_monthly_cost_min?: number | null
+          id?: string
+          reasons?: Json
+          recommended_provider?: string
+          recommended_services?: Json
+          scalability?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      architecture_analysis: {
+        Row: {
+          analysis_id: string | null
+          architecture_mode: string
+          components: Json
+          created_at: string
+          currency: string
+          id: string
+          target_provider: string | null
+          title: string
+          total_estimated_monthly_cost: number | null
+          user_id: string
+          workload_assumptions: Json
+        }
+        Insert: {
+          analysis_id?: string | null
+          architecture_mode: string
+          components?: Json
+          created_at?: string
+          currency?: string
+          id?: string
+          target_provider?: string | null
+          title: string
+          total_estimated_monthly_cost?: number | null
+          user_id: string
+          workload_assumptions?: Json
+        }
+        Update: {
+          analysis_id?: string | null
+          architecture_mode?: string
+          components?: Json
+          created_at?: string
+          currency?: string
+          id?: string
+          target_provider?: string | null
+          title?: string
+          total_estimated_monthly_cost?: number | null
+          user_id?: string
+          workload_assumptions?: Json
+        }
+        Relationships: []
+      }
+      resource_recommendations: {
+        Row: {
+          alternatives: Json
+          architecture_analysis_id: string
+          component_name: string
+          component_type: string
+          created_at: string
+          currency: string
+          estimated_monthly_cost: number | null
+          id: string
+          reasoning: string
+          selected_provider: string
+          selected_service: string
+          suitability_score: number | null
+          user_id: string
+        }
+        Insert: {
+          alternatives?: Json
+          architecture_analysis_id: string
+          component_name: string
+          component_type: string
+          created_at?: string
+          currency?: string
+          estimated_monthly_cost?: number | null
+          id?: string
+          reasoning: string
+          selected_provider: string
+          selected_service: string
+          suitability_score?: number | null
+          user_id: string
+        }
+        Update: {
+          alternatives?: Json
+          architecture_analysis_id?: string
+          component_name?: string
+          component_type?: string
+          created_at?: string
+          currency?: string
+          estimated_monthly_cost?: number | null
+          id?: string
+          reasoning?: string
+          selected_provider?: string
+          selected_service?: string
+          suitability_score?: number | null
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

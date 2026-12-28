@@ -1,4 +1,4 @@
-# Multi-Cloud Cost Optimizer
+````# Multi-Cloud Cost Optimizer
 
 A multi-cloud FinOps platform for AWS, Microsoft Azure and Google Cloud. Users import billing exports, utilization metrics and optional pricing catalogues as CSV files. The application normalizes these inputs, analyzes spend and produces explainable optimization findings.
 

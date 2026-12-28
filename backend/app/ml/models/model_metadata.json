@@ -1,0 +1,85 @@
+{
+  "model_version": "2.1.0-ml",
+  "trained_at": "2026-11-26T04:23:15.006515+00:00",
+  "dataset_disclosure": "Synthetic architectural training dataset grounded in public cloud specifications, runtime limits, and Cloud Architecture best practices. Not physical hardware benchmark measurements.",
+  "workload_classifier": {
+    "algorithm": "RandomForestClassifier(n_estimators=100, max_depth=10)",
+    "metrics": {
+      "accuracy": 0.9667,
+      "f1_weighted": 0.9563,
+      "f1_macro": 0.8676,
+      "cv_mean_accuracy": 0.9708,
+      "cv_std_accuracy": 0.0071
+    },
+    "top_features": [
+      {
+        "feature": "inferred_vcpu",
+        "importance": 0.2119
+      },
+      {
+        "feature": "has_queue",
+        "importance": 0.1142
+      },
+      {
+        "feature": "inferred_memory_gb",
+        "importance": 0.1092
+      },
+      {
+        "feature": "has_backend",
+        "importance": 0.0823
+      },
+      {
+        "feature": "is_containerized",
+        "importance": 0.0819
+      },
+      {
+        "feature": "archetype_fullstack_ssr",
+        "importance": 0.0743
+      }
+    ],
+    "classes": [
+      "compute_intensive_batch",
+      "edge_ssr_frontend",
+      "memory_heavy_cache",
+      "multi_tier_microservice",
+      "stateless_web_api",
+      "static_cdn"
+    ]
+  },
+  "provider_suitability_regressor": {
+    "algorithm": "RandomForestRegressor(n_estimators=100, max_depth=12)",
+    "metrics": {
+      "mae": 1.2435,
+      "rmse": 1.4617,
+      "r2_score": 0.9951,
+      "cv_mean_r2": 0.9952,
+      "cv_std_r2": 0.0003
+    },
+    "top_features": [
+      {
+        "feature": "supports_docker",
+        "importance": 0.5775
+      },
+      {
+        "feature": "is_containerized",
+        "importance": 0.1984
+      },
+      {
+        "feature": "estimated_cost_usd",
+        "importance": 0.0411
+      },
+      {
+        "feature": "has_queue",
+        "importance": 0.0317
+      },
+      {
+        "feature": "provider_cloudflare",
+        "importance": 0.0227
+      },
+      {
+        "feature": "provider_vercel",
+        "importance": 0.0188
+      }
+    ]
+  }
+}
